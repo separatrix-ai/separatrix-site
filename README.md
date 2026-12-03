@@ -29,6 +29,9 @@ To post the next one:
    `/updates/` line's `lastmod`.
 3. `python3 build.py`, look at `updates/` in a browser, and open a PR.
 
+A new quarterly report also gets an entry in `QUARTERLY_REPORTS` in `build.py`, so it
+shows on `/updates/` beside the notes.
+
 Keep each to a few hundred words and leave out anything not yet public:
 money, votes, people's pay or hiring, applications in progress.
 

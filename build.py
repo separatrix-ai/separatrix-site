@@ -1162,26 +1162,47 @@ UPDATES = [
 ]
 
 
+# Quarterly reports, listed on /updates/ beside the two-week notes (Jai, 12/3). Their pages stay where they are
+# (under /research/, also listed in Reports).
+QUARTERLY_REPORTS = [
+    {
+        "date": "2026-08-31",
+        "label": "First quarterly report",
+        "url": "/research/quarterly-report-2026-08-31/",
+        "period": "May 27 - August 31, 2026",
+        "summary": "What we published, what is in progress, how the organization is "
+                   "governed, what money came in and where it stands, and what we "
+                   "intend to do next quarter.",
+    },
+]
+
+
 def update_url(u: dict) -> str:
     return f"/updates/{u['date']}/"
 
 
 def updates_body() -> str:
-    items = "".join(f"""
+    entries = [(u["date"], f"""
     <div class="verb">
       <div class="head"><h3><a href="{update_url(u)}">{u['label']}</a></h3><span class="pill established">update</span></div>
       <p>{u['summary']}</p>
       <p class="aside">Covers {u['period']}.</p>
-    </div>""" for u in UPDATES)
+    </div>""") for u in UPDATES]
+    entries += [(q["date"], f"""
+    <div class="verb">
+      <div class="head"><h3><a href="{q['url']}">{q['label']}</a></h3><span class="pill commitment">quarterly report</span></div>
+      <p>{q['summary']}</p>
+      <p class="aside">Covers {q['period']}.</p>
+    </div>""") for q in QUARTERLY_REPORTS]
+    items = "".join(html for _, html in sorted(entries, key=lambda e: e[0], reverse=True))
     return f"""<header class="prose wide">
   <span class="eyebrow">Every two weeks</span>
   <h1>Updates</h1>
   <p class="lede">Short public notes on our progress, posted every two weeks
   alongside our board meetings.</p>
   <p style="margin-top:1.2rem">Each one covers what moved since the last, as
-  far as we can describe it publicly. The quarterly reports under
-  <a href="/research/">Reports</a> remain the full account, including
-  governance and finances.</p>
+  far as we can describe it publicly. Our quarterly reports, listed here too,
+  remain the full account, including governance and finances.</p>
 </header>
 
 <section>
@@ -1200,7 +1221,7 @@ def update_body(u: dict) -> str:
 <section class="prose wide doc">
 {u['body']}
   <p class="aside">{u['credit']} The quarterly reports, with governance and
-  finances, are under <a href="/research/">Reports</a>.</p>
+  finances, are listed under <a href="/updates/">Updates</a>.</p>
 </section>
 
 <div class="pointer">
