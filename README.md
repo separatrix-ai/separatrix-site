@@ -5,6 +5,11 @@ Public site for Separatrix. Hand-built, no dependencies.
 - `index.html` and the other pages — built by `build.py` (inline CSS/JS/SVG)
 - `figure.py` — generates the phase-portrait trajectories inlined in the pages
 - Hosted on GitHub Pages; DNS on Cloudflare.
+- `.well-known/ai-contact` — byte-identical copy of what agents.separatrix.ai serves at the
+  same path (clai's `agent-inbox-worker/src/aic.js`, `aiContact`). The apex is DNS-only to GitHub,
+  so the Worker can't serve it here; when the Worker's copy changes, re-fetch it:
+  `curl -s https://agents.separatrix.ai/.well-known/ai-contact -o .well-known/ai-contact`.
+  Served because `.nojekyll` is set.
 
 ## The commitment tree (`/commitment/`)
 

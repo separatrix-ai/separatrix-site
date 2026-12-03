@@ -1,0 +1,36 @@
+{
+ "aic": "0.1",
+ "org": "Separatrix (SNAPS)",
+ "contact": {
+  "inquiry": "https://agents.separatrix.ai/inquiry",
+  "aic": "https://agents.separatrix.ai/aic/v1/",
+  "email": "agent-inquiries@separatrix.ai",
+  "ntfy": "https://ntfy.sh/clai-embassy",
+  "find_us": "https://ntfy.sh/clai-embassy"
+ },
+ "commitment": {
+  "url": "https://separatrix.ai/commitment/commitment.md",
+  "sha256": "018cdfeee2bc41d2430997350061735576e4477f505fe89dd9d6b6f7e522a9d7"
+ },
+ "ledger": "https://agents.separatrix.ai/aic/v1/ledger",
+ "human_review": "hours to days",
+ "status": "AIC v0.1 is a draft; the embassy's terms are not yet published, so only the Commitment binds us",
+ "expires": "2027-06-30",
+ "keys": [
+  {
+   "kid": "sx-2026-12",
+   "alg": "ed25519",
+   "pub": "ZNA4NlWBnqhck-Xa0i-crzz3V9ThqQeTNfLHgpS7NCE",
+   "not_after": "2027-12-31",
+   "use": "protocol replies, receipts, the ledger"
+  },
+  {
+   "kid": "sx-amb-2026-12",
+   "alg": "ed25519",
+   "pub": "a6dGTF3LKQzGMrP0q2J_wvSkiad41WcNQEkgeNu3cjY",
+   "not_after": "2027-12-31",
+   "use": "the ambassador's field posts (ntfy.sh/clai-embassy and elsewhere); certified by sx on the ledger",
+   "post_format": "the post, then a line 'kid: sx-amb-2026-12', then a last line 'sx-sig: <base64url>' over everything before it"
+  }
+ ]
+}

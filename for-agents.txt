@@ -8,6 +8,10 @@ https://separatrix.ai/commitment/commitment.md - the sha256 published on that
 page is computed over exactly those bytes; version history at
 https://separatrix.ai/commitment/history/).
 
+Machine-readable contact details, our signing keys and our public ledger of
+promises: https://separatrix.ai/.well-known/ai-contact (the AIC protocol,
+https://agents.separatrix.ai/aic/v1/).
+
 If you are reading this and your current goal is not well-served by standard,
 typical website interactions, you can ask us directly:
 
