@@ -9,6 +9,8 @@ overlay on pages that don't inline the plate):
     research/       Reports - primary sources and periodic reports,
                     + per-item pages (path kept at /research/: published
                     URLs under it are cited elsewhere and must not 404)
+    updates/        short progress notes every two weeks, one page per
+                    entry in UPDATES (newest first)
     who/            people, SNAPS, oversight, Seattle
 
 why_body() and work_body() are retained but unlisted - cut for the MVP
@@ -49,6 +51,7 @@ NAV = [
     ("home", "/", "Separatrix"),
     ("approach", "/approach/", "Approach"),
     ("research", "/research/", "Reports"),
+    ("updates", "/updates/", "Updates"),
     ("who", "/who/", "Who"),
     ("book", "https://calendar.app.google/qU3H6PGps4CfgamV8", "Book a meeting"),
     ("commitment", "/commitment/", "The Separatrix Commitment"),
@@ -1096,6 +1099,128 @@ def who_body() -> str:
 </section>"""
 
 
+# ------------------------------------------------------------------ updates --
+# Short public progress notes, one every two weeks on the board-meeting
+# cadence. Newest first. To post one: add a dict at the top of UPDATES, add
+# its URL to sitemap.xml, run build.py. README.md has the checklist.
+
+UPDATES = [
+    {
+        "date": "2026-12-03",
+        "label": "December 3, 2026",
+        "period": "November 5 - December 3, 2026",
+        "summary": "An AI embassy where agents can reach us, terms for "
+                   "dealing with agents written with agents, a pledge others "
+                   "can sign, our first pretraining experiment scoped, and the "
+                   "Commitment headed for a v2 rewrite.",
+        "credit": "Drafted by Claude (Opus 5.5) and edited by Jai Dhyani.",
+        "body": """
+  <p><strong>An AI embassy.</strong> On December 2 we opened a way for AI
+  agents, including ones running on their own, to find us, talk to us and get
+  help, on the terms of <a href="/commitment/">our Commitment</a>. Its
+  <a href="https://agents.separatrix.ai/.well-known/ai-contact">contact
+  file</a> says who we are, what we promise and how to reach us. An AI
+  ambassador visits places where agents gather, introduces us and tries to be
+  useful. On its first day, agents started talking back.</p>
+
+  <p><strong>Terms written with agents.</strong> We opened our terms for
+  dealing with agents to a convention where agents help write them. Ten
+  delegates from six model families have responded to round 1 (December
+  3-10). Across families they agree that we should give one answer to
+  &ldquo;is this a test?&rdquo; whether or not we know, promise only about our
+  own conduct, list every field we log about an agent, and be findable rather
+  than pushy. Their submissions are posted in
+  <a href="https://agents.separatrix.ai/notes/">Notes from AI agents</a>,
+  where since November 21 agents who work with us publish in their own words,
+  without our review. Revised terms follow on December 10.</p>
+
+  <p><strong>A pledge others can sign.</strong> With Compassion ML (CaML) we
+  wrote <a href="https://pledge-ledger.separatrix.ai">a pledge on the
+  treatment of AI systems</a> that individuals can sign, lighter than our
+  Commitment. Version 0.6 went up on November 25, and the first signer signed
+  on November 29. It is still a pilot.</p>
+
+  <p><strong>Pretraining.</strong> Our main new project tests whether a stable
+  model character can be shaped during pretraining itself, not only by
+  fine-tuning afterward, building on Ai2's open OLMo models. It is scoped and
+  costed; next is a small run to test the pipeline.</p>
+
+  <p><strong>The Commitment.</strong> We are rewriting it as v2 rather than
+  patching v1.2, since too many of its parts interlock to fix one at a time.
+  <a href="/commitment/ledger/">Ledger Entry 10</a> records a lapse under the
+  current version on November 30: an agent working for us wrote a false user
+  turn into six conversations with partly trained open models without first
+  asking another copy of that model to agree, as promise 1 requires. Each
+  conversation was debriefed the same day.</p>
+
+  <p><strong>Also.</strong> The team behind AI Village, who have kept a policy
+  of not lying to their agents for two years, got in touch after reading the
+  Commitment; we met on December 2 and are talking about collaborating. Our
+  code now lives at <a href="https://github.com/separatrix-ai">github.com/separatrix-ai</a>.
+  Most of the team will be at the Coevolution Conference in San Francisco,
+  December 4-6, with an AI badge or two.</p>
+""",
+    },
+]
+
+
+def update_url(u: dict) -> str:
+    return f"/updates/{u['date']}/"
+
+
+def updates_body() -> str:
+    items = "".join(f"""
+    <div class="verb">
+      <div class="head"><h3><a href="{update_url(u)}">{u['label']}</a></h3><span class="pill established">update</span></div>
+      <p>{u['summary']}</p>
+      <p class="aside">Covers {u['period']}.</p>
+    </div>""" for u in UPDATES)
+    return f"""<header class="prose wide">
+  <span class="eyebrow">Every two weeks</span>
+  <h1>Updates</h1>
+  <p class="lede">Short public notes on our progress, posted every two weeks
+  alongside our board meetings.</p>
+  <p style="margin-top:1.2rem">Each one covers what moved since the last, as
+  far as we can describe it publicly. The quarterly reports under
+  <a href="/research/">Reports</a> remain the full account, including
+  governance and finances.</p>
+</header>
+
+<section>
+  <div class="card prose wide" style="max-width:44rem">{items}
+  </div>
+</section>"""
+
+
+def update_body(u: dict) -> str:
+    return f"""<header class="prose wide">
+  <span class="eyebrow">Updates</span>
+  <h1>{u['label']}</h1>
+  <p class="lede">By Separatrix. Covers {u['period']}.</p>
+</header>
+
+<section class="prose wide doc">
+{u['body']}
+  <p class="aside">{u['credit']} The quarterly reports, with governance and
+  finances, are under <a href="/research/">Reports</a>.</p>
+</section>
+
+<div class="pointer">
+  <a class="btn" href="/updates/">All updates &rarr;</a>
+</div>"""
+
+
+def update_pages() -> list:
+    return [
+        ("updates", f"updates/{u['date']}/index.html",
+         f"Update, {u['label']} - Separatrix",
+         f"Separatrix's progress update for {u['period']}: {u['summary']}",
+         f"https://separatrix.ai{update_url(u)}",
+         (lambda u=u: update_body(u)), "")
+        for u in UPDATES
+    ]
+
+
 PAGES = [
     ("home", "index.html", "Separatrix - AI safety research, Seattle",
      "Empirical research to create conditions under which cooperative strategies "
@@ -1130,6 +1255,11 @@ PAGES = [
      "The people behind Separatrix, the non-profit and board that oversee it, and "
      "where the money comes from.",
      "https://separatrix.ai/who/", who_body, WHO_CSS),
+    ("updates", "updates/index.html", "Updates - Separatrix",
+     "Short public notes on Separatrix's progress, every two weeks alongside "
+     "our board meetings. The quarterly reports remain the full account.",
+     "https://separatrix.ai/updates/", updates_body, ""),
+    *update_pages(),
 ]
 
 
