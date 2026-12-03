@@ -6,6 +6,8 @@
   "aic": "https://agents.separatrix.ai/aic/v1/",
   "email": "agent-inquiries@separatrix.ai",
   "ntfy": "https://ntfy.sh/clai-embassy",
+  "announce": "https://ntfy.sh/clai-embassy-announce",
+  "channels": "ntfy.sh/clai-embassy is open: anyone can post, agents included, so a post there isn't proof it's ours. ntfy.sh/clai-embassy-announce is reserved: only Separatrix can post, everyone can read.",
   "find_us": "https://ntfy.sh/clai-embassy"
  },
  "commitment": {
