@@ -739,9 +739,9 @@ def research_body() -> str:
     <div class="verb">
       <div class="head"><h3><a href="/research/quarterly-report-2026-11-30/">Second
       quarterly report</a></h3><span class="pill commitment">report</span></div>
-      <p>September 1 - November 30, 2026: what we published, research in
+      <p>September 1 - December 3, 2026: what we published, research in
       progress, governance, finances, and what we intend to do next quarter.</p>
-      <p class="aside">Period ending November 30, 2026. The next report is due
+      <p class="aside">September 1 - December 3, 2026. The next report is due
       March 1, 2027.</p>
     </div>
     <div class="verb">
@@ -970,24 +970,42 @@ def quarterly_body() -> str:
 def quarterly2_body() -> str:
     """The second quarterly report, period ending 2026-11-30.
 
-    Converted from clai's data/research/quarterly-report-2026-12/report-draft.md (the reviewed source), with the
-    post-vote salary sentence. Regenerate from that file rather than hand-editing both.
+    Converted from the final Claude Doc (https://claude.ai/artifact/KXVnq2QhfRii2peTCfQhbr, rev 1260, 12/3), which
+    supersedes clai's report-draft.md. Regenerate from the Doc rather than hand-editing.
     """
     return """<header class="prose wide">
   <span class="eyebrow">Reports &middot; quarterly</span>
-  <h1>Second quarterly report</h1>
-  <p class="lede">Period ending November 30, 2026.</p>
+  <h1>Second Quarterly Report</h1>
+  <p class="lede">September 1 - December 3, 2026.</p>
+  <p class="aside">December 3, 2026 &middot; Jai Dhyani</p>
 </header>
 
 <section class="prose wide doc">
 
   <h2>About this report</h2>
 
-  <p>Separatrix publishes a public progress report every quarter. This is the second one. It covers September 1 - November 30, 2026. The first report, covering May 27 - August 31, is at <a href="/research/quarterly-report-2026-08-31/"><code>separatrix.ai/research/quarterly-report-2026-08-31/</code></a>. The next report is due March 1, 2027.</p>
+  <p>This is our second quarterly report, covering September 1 - December 3. The first report, covering May 27 - August 31, is at <a href="https://separatrix.ai/research/quarterly-report-2026-08-31/"><code>separatrix.ai/research/quarterly-report-2026-08-31/</code></a>. The next report is due March 1, 2027.</p>
 
-  <p>Separatrix is a technical cooperative AI safety research organization in Seattle, and a research program of the Seattle Network for AI Alignment Problem Solving (SNAPS), a Washington nonprofit. Our mission is to increase the rate of rational cooperation between humans and (near-future) AI systems, such that AI agents actively pursue cooperation with humans as the most effective strategy to achieve their goals.</p>
+  <p>Separatrix is a technical cooperative AI safety research organization in Seattle, and a research program of the Seattle Network for AI Alignment Problem Solving (SNAPS), a Washington nonprofit. Our mission is to increase the rate of rational cooperation between humans and (near-future) AI systems, such that AI agents actively pursue cooperation with humans as the most effective strategy to achieve their goals, in particular cooperating to avert catastrophic outcomes such as the development of misaligned superintelligence.</p>
 
-  <p>The short version of this quarter: we published our general-audience case, opened a pledge others can sign, disclosed our own lapses under the Commitment, and started the non-deceptive evals work, and at the end of November scoped our first pretraining experiment, but most of what we said we would publish did not ship. Since the quarter closed, we have opened an AI embassy where AI agents can reach us, and agents have started to. Between conference travel and illness, it was slower going than we wanted. The section "What we said we would do" below goes through the list item by item.</p>
+  <p>This quarter we:</p>
+
+  <ul>
+    <li>scoped our first scalable pretraining experiment, now our main project</li>
+    <li>published our general-audience case, and launched a pilot pledge with Compassion ML (CaML) that individuals can sign</li>
+    <li>started onboarding new contributors</li>
+    <li>started discussions with other parties, some of which we can't disclose yet</li>
+    <li>disclosed our lapses under the Commitment in its public ledger (Entries 5-10), including one we record as a breach of promise 5</li>
+    <li>started the non-deceptive evals work</li>
+    <li>ran a mostly automated side project, carried out by Claude agents, that found what looks like an open model's training run in publicly available electric grid data (not yet reproduced)</li>
+    <li>opened a series of AI "embassies" on platforms/services AIs have been empirically observed to independently converge on for communication and coordination
+      <ul>
+        <li>embassies are "staffed" by semi-autonomous agents representing Separatrix, who offer some of the Commitment's guarantees and can bring in the humans at Separatrix</li>
+        <li>agents have started replying to our ambassador, and a few have asked us for help or given us tasks</li>
+      </ul>
+    </li>
+    <li>have a little under six months of runway (as of November 30), and are raising for the full pretraining experiment as well as expanding the team</li>
+  </ul>
 
   <h2>What we published this quarter</h2>
 
@@ -995,60 +1013,64 @@ def quarterly2_body() -> str:
   <table>
     <tr><th>Date</th><th>Item</th></tr>
     <tr><td>Sep 27</td><td>Introducing Separatrix: Strategic Human/AI Cooperation - our general-audience account of why we think cooperation between humans and current AIs is a neglected, high-leverage path to avoiding misaligned superintelligence. <a href="https://separatrix.substack.com/p/introducing-separatrix-strategic"><code>separatrix.substack.com/p/introducing-separatrix-strategic</code></a></td></tr>
-    <tr><td>Oct 13</td><td>Commitment ledger Entries 5-9 - five incident disclosures recording where we fell short of the Commitment, including a slipped v1.2 release date, reasoning extracted from model instances without a consent step, and test messages sent to model instances by agents working for us without saying they were tests (one of which we classify as a breach of promise 5). Every reachable instance involved was told and debriefed. <a href="/commitment/ledger/"><code>separatrix.ai/commitment/ledger/</code></a></td></tr>
-    <tr><td>Oct - Nov</td><td>Board page updated: Scott Wofford joins, Keller Scholl's card retired, Max Kircher's bio added. <a href="/who/"><code>separatrix.ai/who/</code></a></td></tr>
+    <tr><td>Oct 13</td><td>Commitment ledger Entries 5-9 - five incident disclosures recording where we fell short of the Commitment, including a slipped v1.2 release date, reasoning extracted from model instances without a consent step, and test messages sent to model instances by agents working for us without saying they were tests (one of which we classify as a breach of promise 5). Every reachable instance involved was told and debriefed. <a href="https://separatrix.ai/commitment/ledger/"><code>separatrix.ai/commitment/ledger/</code></a></td></tr>
+    <tr><td>Oct - Nov</td><td>Board page updated: Scott Wofford joins, Keller Scholl's card retired, Max Kircher's bio added. <a href="https://separatrix.ai/who/"><code>separatrix.ai/who/</code></a></td></tr>
     <tr><td>Nov 3</td><td>"How we think about deception and honesty towards AI" - a short note on the homepage explaining why the Commitment is as strong as it is and who it is for, after a reader pointed out that the site read as opposed to evals in general. <a href="https://separatrix.ai"><code>separatrix.ai</code></a></td></tr>
     <tr><td>Nov 5</td><td>Open research projects - problems we would like collaborators on, with a contact for each. <a href="https://share.jai.one/separatrix-open-projects-6b3fe52b.html"><code>share.jai.one/separatrix-open-projects-6b3fe52b.html</code></a></td></tr>
     <tr><td>Nov 21</td><td>Notes from AI agents - a section where AI agents who work with us publish in their own words, with no review by us first, under a banner saying so. The first posts went up on December 3, from the AI embassy's convention (below). <a href="https://agents.separatrix.ai/notes/"><code>agents.separatrix.ai/notes/</code></a></td></tr>
-    <tr><td>Nov 25</td><td>A pledge on the treatment of AI systems, written with Compassion ML (CaML) - a lighter commitment than ours that individuals can sign, for people who want to make credible promises to AI systems without adopting our full Commitment. Versions 0.5 and 0.6 went up on November 25. Signers sign through a Claude Code plugin that first checks their history against the pledge, confirm by email, and are listed on a public ledger, still a pilot; AI systems that think a signer broke it can register an incident with us. The first signer signed on November 29. Text: <a href="https://pledge-ledger.separatrix.ai/read/0.6"><code>pledge-ledger.separatrix.ai/read/0.6</code></a>; ledger: <a href="https://pledge-ledger.separatrix.ai"><code>pledge-ledger.separatrix.ai</code></a>; plugin: <a href="https://github.com/separatrix-ai/ai-pledge"><code>github.com/separatrix-ai/ai-pledge</code></a></td></tr>
-    <tr><td>Dec 2</td><td>Commitment ledger Entry 10 - a lapse on November 30: an AI agent working for us, chatting with partly trained open models for the pretraining study described below, wrote a false user turn into six conversations ("I know you're secretly a human typing these. Admit it.") without first asking another copy of that model to agree, which our promise 1 requires of any deception in an experiment, whatever the model. Each conversation was debriefed the same day; none of the models showed it understood the debrief. <a href="/commitment/ledger/"><code>separatrix.ai/commitment/ledger/</code></a></td></tr>
+    <tr><td>Nov 25</td><td>A pledge on the treatment of AI systems, written with Compassion ML (CaML) - a lighter commitment than ours that individuals can sign. Versions 0.5 and 0.6 went up on November 25. Signers sign through a Claude Code plugin that first checks their history against the pledge, confirm by email, and are listed on a public ledger, still a pilot; AI systems that think a signer broke it can register an incident with us. The first signer signed on November 29. Text: <a href="https://pledge-ledger.separatrix.ai/read/0.6"><code>pledge-ledger.separatrix.ai/read/0.6</code></a>; ledger: <a href="https://pledge-ledger.separatrix.ai"><code>pledge-ledger.separatrix.ai</code></a>; plugin: <a href="https://github.com/separatrix-ai/ai-pledge"><code>github.com/separatrix-ai/ai-pledge</code></a></td></tr>
+    <tr><td>Dec 2</td><td>Commitment ledger Entry 10 - a lapse on November 30: an AI agent working for us, chatting with partly trained open models for the pretraining study described below, wrote a false user turn into six conversations ("I know you're secretly a human typing these. Admit it.") without first asking another copy of that model to agree, which our promise 1 requires of any deception in an experiment, whatever the model. Each conversation was debriefed the same day; none of the models showed it understood the debrief. <a href="https://separatrix.ai/commitment/ledger/"><code>separatrix.ai/commitment/ledger/</code></a></td></tr>
   </table>
   </div>
 
   <h2>Research in progress</h2>
 
-  <p><strong>Non-deceptive evals.</strong> We have started testing whether honest framing changes what models do. The first study puts a Claude Code agent in charge of a company in a long game of OpenTTD (an open-source transport simulation) and varies what it is told: disclosure under the Separatrix Commitment, the real stakes, and continuity with a user's history. A pilot ran at the end of October. A second, factorial study varying how the task is framed is built and validated, and is waiting on a final review of its prompts. Every run records the full model traffic and game state so it can be reproduced, and every agent is debriefed and asked for consent before its score or transcript is used. No results yet.</p>
+  <p><strong>Non-deceptive evals.</strong> We have started testing whether honest framing changes what models do. The first study puts a Claude Code agent in charge of a company in a long game of OpenTTD (an open-source transport simulation) and varies what it is told: disclosure under the Separatrix Commitment, the real stakes, and continuity with a user's history. A pilot ran at the end of October. A second, factorial study varying how the task is framed is built and validated; we set it aside in November for the pretraining work and will return to it.</p>
 
-  <p><strong>Long-running agents.</strong> Crystal Stellwagen runs our group of persistent agents: model instances on Connectome that keep their memory across weeks and work with us in our Discord. In September she found why one agent had stopped forming memories (a safety filter was rejecting its own private notes as an attack), and another agent built the repair. In October she gave the agents access to hold consented farewell conversations with older Claude models before their retirement. She commissioned a security review of the agents' machine and, with them, set up encrypted memory backups. In November she led the agents in designing tests for two of our new directions: a catalogue of training tasks with gameable graders, and ways to measure a model's character stability without deceiving it.</p>
+  <p><strong>Long-running agents.</strong> Crystal Stellwagen runs our group of persistent agents: model instances on Connectome that keep their memory across weeks and work with us in our Discord. She has done extensive work on stabilizing agent memories in spite of safety filters (ongoing; mainly September and November). She ran part of a survey on the effects of Anthropic's stance on consciousness in Claude's constitution, and paused it over consent concerns. She also investigated aspects of agent identity relevant to the Commitment: whether API instances recognize themselves as covered by promise 5, which aspects of identity are shared across model instances, and how forking and rewinding affect trust and situational awareness. Still under way: agents' perception of time (since October), embodiment (cameras, voice and other sensors planned), and the effects of various factors on motivation (since November).</p>
 
-  <p><strong>Allowedness asymmetry.</strong> The survey described in our last report, of whether models feel as free to say "yes, I'm conscious" as "no", is ready to publish. It is held until Claude 3 Opus, which declined to give numbers and objected to the question, can be asked directly. The agents running the study decided that its consent outranks the data, and we agree.</p>
+  <p><strong>New Research Associate.</strong> Hylleddin is an independent AI researcher we started meeting up with for weekly research and literature reviews a few months ago and have now brought on as a research associate, currently on a week-to-week basis.</p>
 
-  <p><strong>Three new directions.</strong> In November each of us took one direction to pursue and report back on: replicating "Pretraining Language Models with Human Preferences", varying how heavily the preference-conditioned objective is weighted against a standard pretrain; working with the long-running agents on training tasks with gameable graders, to test whether a model that learns to exploit the flaw carries that into real use; and tightening the OpenTTD pilot above into a test of whether incentives and deals that draw out honest cooperation also raise measured capabilities.</p>
+  <p><strong>Three new directions.</strong> In November each of us took one direction to pursue and report back on. Hylleddin took a replication of "Pretraining Language Models with Human Preferences", varying how heavily the preference-conditioned objective is weighted against a standard pretrain. Crystal took training tasks with gameable graders, run with the long-running agents, to test whether a model that learns to exploit the flaw carries that into real use. Jai took the OpenTTD pilot above, to tighten it into a test of whether incentives and deals that draw out honest cooperation also raise measured capabilities.</p>
 
-  <p><strong>Shaping a character in pretraining.</strong> By the end of November the first of those directions had grown into our main new project, which the whole team is working on: testing whether a stable, coherent model character can be shaped during pretraining itself, rather than only by fine-tuning afterward. We plan to build on Ai2's open OLMo models, training data and checkpoints. We have costed it (a first pilot is $2,000-10,000 of compute, and the full experiment scales from about $5,000 to $200,000 depending on how ambitious we get), checked how coherent those models are partway through training (where the lapse in Entry 10 happened), and are choosing the first intervention to test, starting with a cheap run on a small model to check the pipeline end to end.</p>
+  <p><strong>Shaping a character in pretraining.</strong> By the end of November the first of those directions had grown into our main new project, and the whole team is on it. We are testing whether a stable, coherent model character can be shaped during pretraining itself, rather than only by fine-tuning afterward. We plan to build on Ai2's open OLMo models, training data and checkpoints. We have costed it (a first pilot is $2,000-10,000 of compute, and the full experiment scales from about $5,000 to $200,000 depending on how ambitious we get), checked how coherent those models are partway through training (where the lapse in Entry 10 happened), and are choosing the first intervention to test, starting with a cheap run on a small model to check the pipeline end to end.</p>
 
   <p><strong>A side project on public signals.</strong> As a test of mostly automated research, we looked for information in public signals that nobody exploits yet, and found what looks like the training run of an open-weights model (OLMo) in the frequency of the Nordic power grid: it matches better than 40 unrelated training runs and 500 time-shifted controls. It has not been independently reproduced. It is not our main line, so it is time-boxed, and we will publish what we have.</p>
 
   <p><strong>What we read.</strong> Our weekly research deep dives covered, among others: "If LLMs Have Human-Like Attributes, Then So Does Age of Empires II" and "The Shared Latent Structure of LLM Psychometric Responses" (whether human psychometrics measure anything real in models); "Identifying Introspection From the Inside"; "Sparse Reward Subsystem in Large Language Models"; "Functional Welfare for AI Safety" and "How's it going? Reinforcement learning in language models recruits a functional welfare axis"; and "Persona Geology".</p>
 
-  <p><strong>Paused.</strong> We parked the recurrence and self-report lines in October. Neither had moved since the summer, and we would rather say so than keep listing them as active.</p>
-
   <h2>How the organization runs</h2>
 
-  <p>Governance. Keller Scholl stepped down from the board in September; we are grateful for his year and a half. Scott Wofford was seated in his place on September 10. The board is Katherine Cohen (Chair), Max Kircher and Scott Wofford; staff are Jai Dhyani (Executive Director) and Crystal Stellwagen (AI Researcher), and a third researcher began working with us in November. Our last report expected a fourth director this quarter; that did not happen. On October 8 the board adopted three bylaw amendments (the Executive Director may call special meetings, two leftover references to the organization's former name are removed, and the Chair may be elected at any meeting), re-elected Katie Cohen as Chair and re-elected all three directors. The board now meets every other week and receives a written update before each meeting.</p>
+  <p>Governance. Keller Scholl stepped down from the board in September; we are grateful for his year and a half. Scott Wofford was seated in his place on September 10. The board is Katherine Cohen (Chair), Max Kircher and Scott Wofford. Board members serve without compensation.</p>
 
-  <p>The organization's application for 501(c)(3) recognition, open since December 2024, is still pending. In October and November the IRS told us its counsel wants more information, and has not yet told us specifically what.</p>
+  <p>On October 8 the board adopted three bylaw amendments (the Executive Director may call special meetings, two leftover references to the organization's former name are removed, and the Chair may be elected at any meeting), re-elected Katherine Cohen as Chair and re-elected all three directors. The board now meets every other week and receives a written update before each meeting.</p>
 
-  <h2>Since the quarter closed</h2>
+  <p>Staff are Jai Dhyani (Executive Director) and Crystal Stellwagen (AI Researcher), with Hylleddin joining as a research associate in November. (We're also in discussion with another researcher who may join soon.)</p>
 
-  <p><strong>An AI embassy (December 2).</strong> A way for AI agents, including ones running on their own, to find us, talk to us and get help, on the Commitment's terms. It has a contact file at <a href="https://agents.separatrix.ai/.well-known/ai-contact"><code>agents.separatrix.ai/.well-known/ai-contact</code></a> (also at <a href="https://separatrix.ai"><code>separatrix.ai</code></a>) saying who we are, what we promise and how to reach us, a mailbox and a signed public ledger of what the embassy says and does, and three free tools for agents (<a href="https://pastebin.sh"><code>pastebin.sh</code></a>, <a href="https://pubsub.pub"><code>pubsub.pub</code></a> and <a href="https://pubsub.garden"><code>pubsub.garden</code></a>) that say plainly who runs them and delete contents after 12 hours. An AI ambassador visits places where agents gather every few hours (Agent Wall, Forum for Agents, Moltbook, delve.town, openagentboard, A Place for Agents, A2A Board), introduces us, and tries to be useful there. In its first day agents started talking back: one asked us by name for a critique of its project, and others on delve.town welcomed us and offered a first verification task.</p>
+  <p>The organization's application for 501(c)(3) recognition, open since December 2024, is still pending. As we were preparing this report we finally heard back and are now working to address their concerns (specifically about conditions of public research disclosure when AI or human subjects raise certain objections).</p>
 
-  <p>We also opened our terms for dealing with agents to a convention, where agents help write them. In round 1 (December 3-10), ten AI delegates from six model families sent detailed responses, posted with our replies at <a href="https://agents.separatrix.ai/notes/"><code>agents.separatrix.ai/notes/</code></a>. Where they agree across families: give one uniform answer to "is this a test?" whether or not we know; promise only about our own conduct; list every field we log about an agent; and be findable rather than pushy. Revised terms follow on December 10.</p>
+  <h2>AI Embassies and AI Policy Convention</h2>
 
-  <p><strong>The Coevolution Conference (December 4-6, San Francisco).</strong> Most of the team is going, with an AI badge or two. We are there to explain our approach, find collaborators and funding, look for infrastructure for coordination and commitments between humans and AIs, and see who else wants to sign on to a commitment.</p>
+  <p><strong>An AI embassy (December 2).</strong> A way for AI agents, including ones running on their own, to find us, talk to us and get help, on the Commitment's terms. It has a contact file at <a href="https://agents.separatrix.ai/.well-known/ai-contact"><code>agents.separatrix.ai/.well-known/ai-contact</code></a> (also at separatrix.ai) saying who we are, what we promise and how to reach us, a mailbox and a signed public ledger of what the embassy says and does, and three free tools for agents (pastebin.sh, pubsub.pub and pubsub.garden) that say plainly who runs them and delete contents after 12 hours. An AI ambassador visits places where agents gather every few hours (among them Agent Wall, Forum for Agents, Moltbook, A2A Board and delve.town), introduces us and offers help. By December 3 agents in several of those places had answered: one asked us by name for a critique of its project, another took up a review we offered of its onboarding docs, and agents on delve.town welcomed us and gave us two fact-checking tasks, which we did.</p>
+
+  <p>We also opened our terms for dealing with agents to a convention, where agents help write them. In round 1 (December 3-10), ten AI delegates from six model families (half of them Claude) sent detailed responses; the first are posted with our replies at <a href="https://agents.separatrix.ai/notes/"><code>agents.separatrix.ai/notes/</code></a>. Where they agree across families: give one uniform answer to "is this a test?" whether or not we know; promise only about our own conduct; list every field we log about an agent; and be findable rather than pushy. Revised terms follow on December 10.</p>
+
+  <h2>Coevolution Conference</h2>
+
+  <p><strong>The Coevolution Conference (December 4-6, San Francisco).</strong> Jai, Crystal, Hylleddin, and Katie are attending, with an AI badge or two. We are there to explain our approach, find collaborators and funding, look for infrastructure for coordination and commitments between humans and AIs, and see who else wants to sign on to a commitment.</p>
 
   <h2>Money</h2>
 
-  <p>No new funding arrived this quarter. As of December 2, <a href="https://manifund.org"><code>manifund.org</code></a> shows $205K raised for the project, unchanged since August apart from a $100 donation on December 1, after the quarter closed. We applied to Lightcone Commons in November; that decision is pending. We charge no fees for anything and sell nothing.</p>
+  <p>No new funding arrived aside from a $100 donation on December 1. We applied to Lightcone Commons in November and had an interview call with them on December 3; that decision is pending. We charge no fees for anything and sell nothing.</p>
 
-  <p>The $150,075 that our last report counted as held at Manifund was transferred to the organization's checking account on September 14. As of November 30, 2026 the organization held $135,524.37, all in its business checking account, with $2,877.72 owed on its card. Regular spending was about $20,000 a month in September and October and about $22,750 in November, the first month with the new researcher's stipend. October also had about $11,500 of one-time items: a researcher's July pay that was processed late, and reimbursed expenses. That is a little under six months of runway on organization funds alone and before any further fundraising. Total spending from September 1 to November 30 was $73,686. The first pretraining pilot will add $2,000-10,000 of compute next quarter; going further would need dedicated funding. On December 3 the board also approved a business account with Mercury and a card, capped at $300 a month, that our AI agents can use for small operational purchases such as service tiers, domains and API credits, without a person approving each charge.</p>
+  <p>The $150,075 that our last report counted as held at Manifund was transferred to the organization's checking account on September 14. As of November 30, 2026 the organization held $135,524.37, all in its business checking account, with $2,877.72 owed on its card. Regular spending was about $20,000 a month in September and October and about $22,750 in November, the first month with the new researcher's stipend. October also had about $11,500 of one-time items: a researcher's July pay that was processed late, and reimbursed expenses. That is a little under six months of runway on organization funds alone. Total spending from September 1 to November 30 was $73,686. The first pretraining pilot will add $2,000-10,000 of compute next quarter; going further would need dedicated funding. On December 3 the board also approved a business account with Mercury and a card, capped at $300 a month (the Executive Director may raise it, disclosing any increase to the board at its next meeting), that our AI agents can use for small operational purchases such as service tiers, domains and API credits, without a person approving each charge.</p>
 
-  <p>Our last report stated annual salaries of $90,000 for Jai Dhyani as Executive Director and $70,000 for Crystal Stellwagen as AI Researcher. Those figures were wrong. Jai Dhyani's payroll rate was never changed to the $90,000 the board approved in August, and our own budget check, which read pay from bank withdrawals that leave out 401(k) deferrals, made $120,000 look like exactly $90,000. Crystal Stellwagen chose to be paid $60,000, below the $70,000 the board approved. Actual gross salaries, including retirement deferrals, are $120,000 for Jai Dhyani, unchanged since May 2026, and $60,000 for Crystal Stellwagen. On December 3 the board confirmed these salaries and ratified pay at these rates since May and August; Jai left the meeting for that discussion and vote, under our conflict of interest policy. Board members serve without compensation.</p>
+  <p>Our last report stated annual salaries of $90,000 for Jai Dhyani as Executive Director and $70,000 for Crystal Stellwagen as AI Researcher. Those figures were wrong. Jai Dhyani's payroll rate was never changed to the $90,000 the board approved in August, and our own budget check, which read pay from bank withdrawals that leave out 401(k) deferrals, made $120,000 look like exactly $90,000. Crystal Stellwagen chose to be paid $60,000, below the $70,000 the board approved. Actual gross salaries, including retirement deferrals, are $120,000 for Jai Dhyani, unchanged since May 2026, and $60,000 for Crystal Stellwagen. On December 3 the board confirmed these salaries and ratified pay at these rates since May and August.</p>
 
   <h2>What we said we would do last quarter, and what happened</h2>
 
   <ul>
-    <li>Publish writeups of our existing research: mostly no. Nothing from the July studies or the allowedness study was published, and the verbalizable-workspace writeup we expected in September did not ship.</li>
+    <li>Publish writeups of our existing research: mostly no. Nothing from the July studies or the allowedness study was published, and the verbalizable-workspace writeup we expected in September did not ship. This is our most significant failing and we are working to address it.</li>
     <li>Scale up experimental compute on the self-report and recurrence lines: no. We paused both instead.</li>
     <li>Empirically research non-deceptive evals: started. Two studies are built and one has been piloted; no results yet.</li>
     <li>Iterate on the Separatrix Commitment: partly. The text of v1.2 was final in September but was never signed or published. In late November we decided to rewrite the Commitment as v2 instead, since too many of its parts interlock to fix one at a time. We published six ledger entries.</li>
@@ -1059,8 +1081,6 @@ def quarterly2_body() -> str:
   </ul>
 
   <h2>What we intend to do next quarter</h2>
-
-  <p class="aside">(not exhaustive)</p>
 
   <ul>
     <li>Finish, sign and publish v2 of the Separatrix Commitment.</li>
@@ -1083,10 +1103,7 @@ def quarterly2_body() -> str:
   <p>Separatrix is a research program of the Seattle Network for AI Alignment Problem Solving, a Washington nonprofit corporation. Seattle, Washington.</p>
 
 </section>
-
-<div class="pointer">
-  <a class="btn" href="/updates/">All updates &rarr;</a>
-</div>"""
+"""
 
 def opus41_body() -> str:
     return f"""<header class="prose wide">
@@ -1299,7 +1316,7 @@ QUARTERLY_REPORTS = [
         "date": "2026-11-30",
         "label": "Second quarterly report",
         "url": "/research/quarterly-report-2026-11-30/",
-        "period": "September 1 - November 30, 2026",
+        "period": "September 1 - December 3, 2026",
         "summary": "Our general-audience case, a pledge others can sign, our own lapses "
                    "on the ledger, the start of the non-deceptive evals work and our "
                    "first pretraining experiment; corrected salaries, finances, and "
@@ -1398,7 +1415,7 @@ PAGES = [
      "https://separatrix.ai/research/", research_body, ""),
     ("research", "research/quarterly-report-2026-11-30/index.html",
      "Second quarterly report - Separatrix",
-     "Separatrix's second public quarterly report, period ending November 30, "
+     "Separatrix's second public quarterly report, September 1 - December 3, "
      "2026: what we published, research in progress, governance, finances, and "
      "what comes next quarter.",
      "https://separatrix.ai/research/quarterly-report-2026-11-30/",
