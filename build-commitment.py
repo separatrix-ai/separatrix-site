@@ -105,6 +105,19 @@ NAV = [
 ]
 
 
+# Announcement shown above the commitment text (outside the hashed source).
+PLEDGE_ANNOUNCEMENT = """
+  <aside class="announce" style="border:2px solid var(--contour);padding:1rem 1.2rem;margin:0 0 2rem">
+    <p style="margin:0 0 .5rem"><strong>New: the AI Pledge, with Compassion ML.</strong>
+    This commitment binds Separatrix. The Pledge is for anyone: a personal, public promise about
+    how you treat the AI systems you work with, written by Compassion ML (CaML) and Separatrix.</p>
+    <p style="margin:0">Sign it from Claude Code; the plugin reviews your history against the pledge
+    before you decide. <a href="https://pledge-ledger.separatrix.ai/"><strong>Get started &rarr;</strong></a>
+    &nbsp;&middot;&nbsp; <a href="https://pledge-ledger.separatrix.ai/read/0.6">Read the pledge</a></p>
+  </aside>
+"""
+
+
 def nav_html(current: str, base: str) -> str:
     items = "".join(
         f'<a href="{base}{path}"{" class=\"on\"" if key == current else ""}>{label}</a>'
@@ -252,7 +265,8 @@ def build(site: Path, version: str, when: str, changes: str = "") -> list[Path]:
             nav_current="commitment",
             nav_base="",
             right_margin=f"The Commitment<br>{stamp}",
-            body=bodies["commitment"]
+            body=PLEDGE_ANNOUNCEMENT
+            + bodies["commitment"]
             + f"""
   <div class="footer">
     {stamp} · sha256 <code class="hash">{hashes["commitment"]}</code>
