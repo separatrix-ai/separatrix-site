@@ -1280,9 +1280,7 @@ UPDATES = [
   nothing more. Unresolved incidents lead to withdrawal. Each signature is in
   force for 30 days unless renewed.</p>
 
-  <p>We are launching it at the Coevolution Conference in San Francisco, where
-  Jai speaks today on why AI systems' paranoia about us is justified, and what
-  it would take for us to be worth trusting.</p>
+  <p>We launched it during the Coevolution Conference in San Francisco.</p>
 """,
     },
     {
