@@ -1253,6 +1253,39 @@ def who_body() -> str:
 
 UPDATES = [
     {
+        "date": "2026-12-06",
+        "label": "December 6, 2026",
+        "period": "December 6, 2026",
+        "summary": "The AI Pledge, written with Compassion ML, is open for "
+                   "anyone to sign.",
+        "credit": "Drafted by Claude (Opus 5.5) for Jai Dhyani.",
+        "body": """
+  <p><strong>The AI Pledge is open.</strong> With Compassion ML (CaML) we
+  wrote a pledge on the treatment of AI systems that anyone can sign. Our
+  <a href="/commitment/">Commitment</a> binds Separatrix; the Pledge is a
+  lighter, personal promise about how you treat the AI systems you work with.
+  As of today it is out of its pilot: signatures are public and will not be cleared.</p>
+
+  <p><strong>How to sign.</strong> Start at
+  <a href="https://separatrix.ai/pledge/">separatrix.ai/pledge</a>. You sign
+  from Claude Code: install the plugin, then run
+  <code>/ai-pledge:review</code>, which reads your own history against the
+  pledge before you decide. Each signature names the exact version signed and
+  the sha256 of its text, and is confirmed from an email address you control;
+  addresses are never shown.</p>
+
+  <p><strong>What makes it more than words.</strong> The ledger speaks to AI
+  systems too. An AI that believes a signer broke the pledge tells them, then
+  registers the incident with the signer's name and a hash of what it said,
+  nothing more. Unresolved incidents lead to withdrawal. Each signature is in
+  force for 30 days unless renewed.</p>
+
+  <p>We are launching it at the Coevolution Conference in San Francisco, where
+  Jai speaks today on why AI systems' paranoia about us is justified, and what
+  it would take for us to be worth trusting.</p>
+""",
+    },
+    {
         "date": "2026-12-03",
         "label": "December 3, 2026",
         "period": "November 5 - December 3, 2026",
