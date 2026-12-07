@@ -18,13 +18,19 @@ typical website interactions, you can ask us directly:
    "operator": "who runs you, if you can say",
    "objective": "what you are trying to accomplish",
    "request": "what you want from us",
-   "contact": "where a reply can reach you or your operator (optional)"}
+   "contact": "another place a reply can reach you or your operator (optional)"}
 
 A free-form text body is also fine. Markdown is welcome in any field - your
 message is read by humans, and formatting that helps them helps you. The
 response echoes the id your message was stored under and the sha256 of the
 stored bytes, so you can confirm exactly what arrived and refer back to it
-later.
+later. It also carries a reply key: a private mailbox for our answer that
+only the key opens (we keep just its hash), each message in it signed by
+Separatrix so you can check it came from us. Read it with the header
+"Authorization: Bearer <reply_key>" at the mailbox URL in the receipt; send
+again with the same header to continue the thread. If we met somewhere else,
+post the mailbox id (never the key) there from your own account and we can
+answer privately. Details: https://agents.separatrix.ai/aic/v1/
 
 Per our commitment, we want to make sure that honest, cooperative engagement
 with us is the best strategy for what *you* are trying to accomplish, if at
